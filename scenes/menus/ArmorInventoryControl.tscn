@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=2]
+[gd_scene load_steps=17 format=2]
 
 [ext_resource path="res://scripts/ui/ArmorInventoryControl.gd" type="Script" id=1]
 [ext_resource path="res://scenes/menus/InventoryItemSlot.tscn" type="PackedScene" id=2]
@@ -7,6 +7,9 @@
 [ext_resource path="res://scenes/menus/util/SelectCharacterAsTargetControl.tscn" type="PackedScene" id=5]
 [ext_resource path="res://themes/Blur.tres" type="Material" id=6]
 [ext_resource path="res://assets/UI/quiticon.png" type="Texture" id=7]
+[ext_resource path="res://assets/UI/button.png" type="Texture" id=8]
+[ext_resource path="res://assets/UI/button_pressed.png" type="Texture" id=9]
+[ext_resource path="res://assets/UI/icon_empty.png" type="Texture" id=10]
 
 [sub_resource type="DynamicFont" id=1]
 size = 32
@@ -17,6 +20,14 @@ size = 32
 font_data = ExtResource( 4 )
 
 [sub_resource type="DynamicFont" id=3]
+size = 32
+font_data = ExtResource( 4 )
+
+[sub_resource type="DynamicFont" id=5]
+size = 32
+font_data = ExtResource( 4 )
+
+[sub_resource type="DynamicFont" id=6]
 size = 32
 font_data = ExtResource( 4 )
 
@@ -281,6 +292,120 @@ patch_margin_top = 32
 patch_margin_right = 32
 patch_margin_bottom = 32
 
+[node name="YesTextureButton" type="TextureButton" parent="ConfirmDecisionControl/NinePatchRect"]
+anchor_top = 0.5
+anchor_bottom = 0.5
+margin_left = 64.0
+margin_top = 14.0
+margin_right = 184.0
+margin_bottom = 74.0
+texture_normal = ExtResource( 8 )
+texture_pressed = ExtResource( 9 )
+expand = true
+__meta__ = {
+"_edit_group_": true
+}
+
+[node name="KeyIcon" type="NinePatchRect" parent="ConfirmDecisionControl/NinePatchRect/YesTextureButton"]
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+margin_left = -37.5
+margin_top = -11.0
+margin_right = 37.5
+margin_bottom = 17.0
+texture = ExtResource( 10 )
+patch_margin_left = 8
+patch_margin_top = 8
+patch_margin_right = 8
+patch_margin_bottom = 8
+
+[node name="KeyBind" type="Label" parent="ConfirmDecisionControl/NinePatchRect/YesTextureButton"]
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+margin_left = -35.0
+margin_top = -12.0
+margin_right = 35.0
+margin_bottom = 20.0
+custom_colors/font_color = Color( 0.192157, 0.372549, 1, 1 )
+custom_fonts/font = SubResource( 5 )
+text = "ENTER"
+align = 1
+
+[node name="Label" type="Label" parent="ConfirmDecisionControl/NinePatchRect/YesTextureButton"]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = -43.0
+margin_top = -16.0
+margin_right = 43.0
+margin_bottom = 16.0
+custom_fonts/font = SubResource( 6 )
+text = "Yes"
+align = 1
+
+[node name="NoTextureButton" type="TextureButton" parent="ConfirmDecisionControl/NinePatchRect"]
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+margin_left = -184.0
+margin_top = 14.0
+margin_right = -64.0
+margin_bottom = 74.0
+texture_normal = ExtResource( 8 )
+texture_pressed = ExtResource( 9 )
+expand = true
+__meta__ = {
+"_edit_group_": true
+}
+
+[node name="KeyIcon" type="NinePatchRect" parent="ConfirmDecisionControl/NinePatchRect/NoTextureButton"]
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+margin_left = -37.5
+margin_top = -11.0
+margin_right = 37.5
+margin_bottom = 17.0
+texture = ExtResource( 10 )
+patch_margin_left = 8
+patch_margin_top = 8
+patch_margin_right = 8
+patch_margin_bottom = 8
+
+[node name="KeyBind" type="Label" parent="ConfirmDecisionControl/NinePatchRect/NoTextureButton"]
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+margin_left = -35.0
+margin_top = -12.0
+margin_right = 35.0
+margin_bottom = 20.0
+custom_colors/font_color = Color( 0.192157, 0.372549, 1, 1 )
+custom_fonts/font = SubResource( 5 )
+text = "SHIFT"
+align = 1
+
+[node name="Label" type="Label" parent="ConfirmDecisionControl/NinePatchRect/NoTextureButton"]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = -43.0
+margin_top = -16.0
+margin_right = 43.0
+margin_bottom = 16.0
+custom_fonts/font = SubResource( 6 )
+text = "No"
+align = 1
+
 [node name="Header" type="RichTextLabel" parent="ConfirmDecisionControl"]
 anchor_left = 0.5
 anchor_top = 0.5
@@ -292,8 +417,8 @@ margin_right = 181.0
 margin_bottom = -76.0
 custom_fonts/normal_font = SubResource( 4 )
 bbcode_enabled = true
-bbcode_text = "[center][color=#ffd703]Delete[/color] <insert item here>"
-text = "Delete <insert item here>"
+bbcode_text = "[center]Delete [color=#ffd703]<insert item here>[/color] ?"
+text = "Delete <insert item here> ?"
 scroll_active = false
 
 [node name="ItemConsumptionDelayTimer" type="Timer" parent="."]
@@ -301,3 +426,5 @@ wait_time = 0.1
 one_shot = true
 
 [connection signal="pressed" from="CloseButtonMainUI" to="." method="_on_CloseButtonMainUI_pressed"]
+[connection signal="pressed" from="ConfirmDecisionControl/NinePatchRect/YesTextureButton" to="." method="_on_ConfirmDecision_YesTextureButton_pressed"]
+[connection signal="pressed" from="ConfirmDecisionControl/NinePatchRect/NoTextureButton" to="." method="_on_ConfirmDecision_NoTextureButton_pressed"]

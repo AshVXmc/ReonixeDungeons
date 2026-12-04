@@ -1,7 +1,7 @@
 extends Control
 onready var currently_selected_slot_index : int = 1
 const MAX_INVENTORY_SLOTS_ROWS : int = 5
-const MAX_INVENTORY_SLOTS_COLUMNS : int = 3
+const MAX_INVENTORY_SLOTS_COLUMNS : int = 4
 const item = preload("res://scripts/resources/Item.gd")
 const SLOT_INDEX_POSITION_IN_STRING : int = 4
 const PLAYER_SPRITE = preload("res://assets/characters/player/player_idle.png")
@@ -40,23 +40,49 @@ func _process(delta):
 			currently_selected_slot_index -= 1
 			$ScrollContainer/VBoxContainer/ArmorInventoryGridContainer.get_node("InventoryItemSlotCanvasLayer" + str(currently_selected_slot_index) + "/Control/SelectorTextureRect").visible = true
 			update_item_description_text($ScrollContainer/VBoxContainer/ArmorInventoryGridContainer.get_node("InventoryItemSlotCanvasLayer" + str(currently_selected_slot_index) + "/Control").get_contained_item())
-		elif Input.is_action_just_pressed("ui_down") and currently_selected_slot_index < MAX_INVENTORY_SLOTS_COLUMNS:
-			pass
-		elif Input.is_action_just_pressed("ui_up") and currently_selected_slot_index > 1:
+		elif Input.is_action_just_pressed("ui_down") and currently_selected_slot_index < (MAX_INVENTORY_SLOTS_COLUMNS * (MAX_INVENTORY_SLOTS_ROWS - 1)):
+			$ScrollContainer/VBoxContainer/ArmorInventoryGridContainer.get_node("InventoryItemSlotCanvasLayer" + str(currently_selected_slot_index) + "/Control/SelectorTextureRect").visible = false
+			currently_selected_slot_index += MAX_INVENTORY_SLOTS_ROWS
+			$ScrollContainer/VBoxContainer/ArmorInventoryGridContainer.get_node("InventoryItemSlotCanvasLayer" + str(currently_selected_slot_index) + "/Control/SelectorTextureRect").visible = true
+			update_item_description_text($ScrollContainer/VBoxContainer/ArmorInventoryGridContainer.get_node("InventoryItemSlotCanvasLayer" + str(currently_selected_slot_index) + "/Control").get_contained_item())
+		elif Input.is_action_just_pressed("ui_up") and currently_selected_slot_index > MAX_INVENTORY_SLOTS_COLUMNS:
 			pass
 		elif Input.is_action_just_pressed("ui_attack"):
-			var item = $ScrollContainer/VBoxContainer/ArmorInventoryGridContainer.get_node("InventoryItemSlotCanvasLayer" + str(currently_selected_slot_index) + "/Control").get_contained_item()
+			var inventory_slot : Control = $ScrollContainer/VBoxContainer/ArmorInventoryGridContainer.get_node("InventoryItemSlotCanvasLayer" + str(currently_selected_slot_index) + "/Control")
+			var item = inventory_slot.get_contained_item()
 			if item != null:
-#				print("currently selected item: " + str(item.get_name()))
-				$SelectCharacterAsTargetControl.open_ui(item)
-				hide_inventory_item_slots()
-#				remove_item_from_inventory(item, 1)
+				if inventory_slot.character_that_has_this_armor_equipped == null:
+					$SelectCharacterAsTargetControl.open_ui(item)
+					hide_inventory_item_slots()
+				
+				else:
+					unequip_armor(currently_selected_slot_index)
+					print("unequip armor")
 		elif Input.is_action_just_pressed("ui_dash") and !$SelectCharacterAsTargetControl.visible:
-			unequip_armor(currently_selected_slot_index)
+			if !$ConfirmDecisionControl.visible:
+				hide_inventory_item_slots()
+				var item : Item = $ScrollContainer/VBoxContainer/ArmorInventoryGridContainer.get_node("InventoryItemSlotCanvasLayer" + str(currently_selected_slot_index) + "/Control").get_contained_item()
+				update_confirm_decision_control_header_text(item.get_name())
+				$ConfirmDecisionControl.visible = true
+			else:
+				if Input.is_action_just_pressed("ui_cancel"):
+					show_inventory_item_slots()
+					$ConfirmDecisionControl.visible = false
+				
+#				unequip_armor(currently_selected_slot_index)
+	if $ConfirmDecisionControl.visible:
+		# accept to delete item
+		if Input.is_action_just_pressed("ui_attack"):
+			pass
+		# decline to not delete item
+		elif Input.is_action_just_pressed("ui_dash"):
+			pass
+		
 	if $SelectCharacterAsTargetControl.visible:
 		if Input.is_action_just_pressed("ui_cancel") or Input.is_action_just_pressed("ui_toggle_inventory"):
-			$SelectCharacterAsTargetControl.close_ui()
-			show_inventory_item_slots()
+			if !$ConfirmDecisionControl.visible:
+				$SelectCharacterAsTargetControl.close_ui()
+				show_inventory_item_slots()
 		
 		# handle inputting 1, 2 or 3
 		if $ItemConsumptionDelayTimer.is_stopped():
@@ -91,6 +117,13 @@ func add_armor_to_inventory(obtained_item : item, amount : int, is_stackable : b
 func equip_armor(armor_item : item, character_index : int, slot_index : int):
 	var inventory_item_slot : InventoryItemSlot = $ScrollContainer/VBoxContainer/ArmorInventoryGridContainer.get_node("InventoryItemSlotCanvasLayer" + str(slot_index) + "/Control")
 	var character : String = Global.equipped_characters[character_index]
+	
+	if Global.equipped_character_armor[character] != null:
+		for slot in $ScrollContainer/VBoxContainer/ArmorInventoryGridContainer.get_children():
+			if slot.get_node("Control").character_that_has_this_armor_equipped == character:
+				unequip_armor(int(slot.name.trim_prefix("InventoryItemSlotCanvasLayer")))
+				break
+	
 	Global.equipped_character_armor[character] = armor_item
 	inventory_item_slot.set_character_that_has_this_armor_equipped(character)
 	print("Armor item: " + armor_item.get_name() + " equipped on " + character)
@@ -116,6 +149,7 @@ func unequip_armor(slot_index : int):
 	$ScrollContainer/VBoxContainer/ArmorInventoryGridContainer.get_node("InventoryItemSlotCanvasLayer" + str(currently_selected_slot_index) + "/Control").clear_equipping_character_sprite()
 	show_inventory_item_slots()
 	$SelectCharacterAsTargetControl.visible = false
+
 	
 
 func delete_armor():
@@ -128,6 +162,9 @@ func update_item_description_text(new_item):
 		return
 	$DescriptionNinePatchRect/ScrollContainer/VBoxContainer/RichTextLabel.bbcode_text = new_item.get_description()
 
+func update_confirm_decision_control_header_text(new_item_name : String):
+	$ConfirmDecisionControl/Header.bbcode_text = "[center]Delete [color=#ffd703]" + new_item_name + "[/color] ?"
+	
 func show_inventory_item_slots():
 	for child in $ScrollContainer/VBoxContainer/ArmorInventoryGridContainer.get_children():
 		child.get_node("Control").show_self()
@@ -149,3 +186,10 @@ func close_ui():
 func _on_CloseButtonMainUI_pressed():
 	close_ui()
 	
+
+func _on_ConfirmDecision_YesTextureButton_pressed():
+	pass # Replace with function body.
+
+
+func _on_ConfirmDecision_NoTextureButton_pressed():
+	pass # Replace with function body.

@@ -114,9 +114,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 margin_left = -435.0
-margin_top = -272.0
+margin_top = -326.0
 margin_right = 435.0
-margin_bottom = 334.0
+margin_bottom = 341.0
 texture = ExtResource( 6 )
 patch_margin_left = 64
 patch_margin_top = 64
@@ -144,55 +144,55 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 margin_left = -435.5
-margin_top = -272.0
+margin_top = -334.0
 margin_right = -395.5
-margin_bottom = -232.0
+margin_bottom = -294.0
 rect_scale = Vector2( 1.5, 1.5 )
 texture_normal = ExtResource( 9 )
 expand = true
 
 [node name="PlayerNameLabel" type="Label" parent="CharactersUI/NinePatchRect"]
 margin_left = 82.0
-margin_top = 68.0
+margin_top = 60.0
 margin_right = 158.0
-margin_bottom = 100.0
+margin_bottom = 92.0
 custom_colors/font_color = Color( 1, 0.176471, 0.176471, 1 )
 custom_fonts/font = SubResource( 13 )
 text = "Player"
 align = 1
 
 [node name="PlayerSprite" type="Sprite" parent="CharactersUI/NinePatchRect"]
-position = Vector2( 120, 167 )
+position = Vector2( 120, 159 )
 scale = Vector2( 6, 6 )
 texture = ExtResource( 3 )
 
 [node name="GlacielaNameLabel" type="Label" parent="CharactersUI/NinePatchRect"]
 margin_left = 288.0
-margin_top = 68.0
+margin_top = 60.0
 margin_right = 376.0
-margin_bottom = 100.0
+margin_bottom = 92.0
 custom_colors/font_color = Color( 0.490196, 0.941176, 1, 1 )
 custom_fonts/font = SubResource( 13 )
 text = "Glaciela"
 align = 1
 
 [node name="GlacielaSprite" type="Sprite" parent="CharactersUI/NinePatchRect"]
-position = Vector2( 330, 167 )
+position = Vector2( 330, 159 )
 scale = Vector2( 6, 6 )
 texture = ExtResource( 2 )
 
 [node name="AgnetteNameLabel" type="Label" parent="CharactersUI/NinePatchRect"]
 margin_left = 504.0
-margin_top = 68.0
+margin_top = 60.0
 margin_right = 594.0
-margin_bottom = 100.0
+margin_bottom = 92.0
 custom_colors/font_color = Color( 0.870588, 0.713726, 0, 1 )
 custom_fonts/font = SubResource( 13 )
 text = "Agnette"
 align = 1
 
 [node name="AgnetteSprite" type="Sprite" parent="CharactersUI/NinePatchRect"]
-position = Vector2( 540, 167 )
+position = Vector2( 540, 159 )
 scale = Vector2( 6, 6 )
 texture = ExtResource( 13 )
 
@@ -200,20 +200,22 @@ texture = ExtResource( 13 )
 anchor_left = 0.5
 anchor_right = 0.5
 margin_left = -435.5
-margin_top = 237.0
+margin_top = 229.0
 margin_right = -182.5
-margin_bottom = 402.0
+margin_bottom = 394.0
 custom_colors/default_color = Color( 1, 1, 1, 1 )
 custom_colors/selection_color = Color( 1, 0.843137, 0.0117647, 1 )
 custom_fonts/normal_font = SubResource( 5 )
 bbcode_enabled = true
 bbcode_text = "[center] Max HP: 50 
-Attack: 20
+ATK: 20
+DEF: 0
 [/center]
 
 "
 text = " Max HP: 50 
-Attack: 20
+ATK: 20
+DEF: 0
 
 
 "
@@ -224,9 +226,9 @@ scroll_active = false
 anchor_left = 0.215
 anchor_right = 0.215
 margin_left = -115.195
-margin_top = 312.0
+margin_top = 367.0
 margin_right = -5.19501
-margin_bottom = 367.0
+margin_bottom = 422.0
 rect_min_size = Vector2( 32, 16 )
 texture_normal = ExtResource( 5 )
 texture_pressed = ExtResource( 4 )
@@ -253,9 +255,9 @@ align = 1
 anchor_left = 0.215
 anchor_right = 0.215
 margin_left = -115.195
-margin_top = 383.0
+margin_top = 438.0
 margin_right = -5.19501
-margin_bottom = 438.0
+margin_bottom = 493.0
 rect_min_size = Vector2( 32, 16 )
 texture_normal = ExtResource( 5 )
 texture_pressed = ExtResource( 4 )
@@ -278,9 +280,9 @@ align = 1
 anchor_left = 0.215
 anchor_right = 0.215
 margin_left = -115.195
-margin_top = 454.0
+margin_top = 509.0
 margin_right = -5.19501
-margin_bottom = 509.0
+margin_bottom = 564.0
 rect_min_size = Vector2( 32, 16 )
 texture_normal = ExtResource( 5 )
 texture_pressed = ExtResource( 4 )
@@ -303,9 +305,9 @@ align = 1
 anchor_left = 0.215
 anchor_right = 0.215
 margin_left = -115.195
-margin_top = 525.0
+margin_top = 580.0
 margin_right = -5.19501
-margin_bottom = 580.0
+margin_bottom = 635.0
 rect_min_size = Vector2( 32, 16 )
 texture_normal = ExtResource( 5 )
 texture_pressed = ExtResource( 4 )
@@ -328,9 +330,9 @@ align = 1
 anchor_left = 0.215
 anchor_right = 0.215
 margin_left = 92.805
-margin_top = 312.0
+margin_top = 367.0
 margin_right = 202.805
-margin_bottom = 367.0
+margin_bottom = 422.0
 rect_min_size = Vector2( 32, 16 )
 texture_normal = ExtResource( 5 )
 texture_pressed = ExtResource( 4 )
@@ -357,9 +359,9 @@ align = 1
 anchor_left = 0.215
 anchor_right = 0.215
 margin_left = 92.805
-margin_top = 383.0
+margin_top = 438.0
 margin_right = 202.805
-margin_bottom = 438.0
+margin_bottom = 493.0
 rect_min_size = Vector2( 32, 16 )
 texture_normal = ExtResource( 5 )
 texture_pressed = ExtResource( 4 )
@@ -382,9 +384,9 @@ align = 1
 anchor_left = 0.215
 anchor_right = 0.215
 margin_left = 92.805
-margin_top = 454.0
+margin_top = 509.0
 margin_right = 202.805
-margin_bottom = 509.0
+margin_bottom = 564.0
 rect_min_size = Vector2( 32, 16 )
 texture_normal = ExtResource( 5 )
 texture_pressed = ExtResource( 4 )
@@ -407,9 +409,9 @@ align = 1
 anchor_left = 0.215
 anchor_right = 0.215
 margin_left = 300.805
-margin_top = 312.0
+margin_top = 367.0
 margin_right = 410.805
-margin_bottom = 367.0
+margin_bottom = 422.0
 rect_min_size = Vector2( 32, 16 )
 texture_normal = ExtResource( 5 )
 texture_pressed = ExtResource( 4 )
@@ -436,9 +438,9 @@ align = 1
 anchor_left = 0.215
 anchor_right = 0.215
 margin_left = 300.805
-margin_top = 383.0
+margin_top = 438.0
 margin_right = 410.805
-margin_bottom = 438.0
+margin_bottom = 493.0
 rect_min_size = Vector2( 32, 16 )
 texture_normal = ExtResource( 5 )
 texture_pressed = ExtResource( 4 )
@@ -461,9 +463,9 @@ align = 1
 anchor_left = 0.215
 anchor_right = 0.215
 margin_left = 300.805
-margin_top = 454.0
+margin_top = 509.0
 margin_right = 410.805
-margin_bottom = 509.0
+margin_bottom = 564.0
 rect_min_size = Vector2( 32, 16 )
 texture_normal = ExtResource( 5 )
 texture_pressed = ExtResource( 4 )
@@ -3143,6 +3145,7 @@ expand = true
 visible = false
 
 [node name="ArmorInventoryControl" parent="." instance=ExtResource( 28 )]
+visible = false
 
 [connection signal="pressed" from="CharactersUI/NinePatchRect/CloseButtonMainUI" to="CharactersUI" method="_on_CloseButtonMainUI_pressed"]
 [connection signal="pressed" from="CharactersUI/NinePatchRect/PlayerOpenSkillsButton" to="CharactersUI" method="_on_PlayerOpenSkillsButton_pressed"]

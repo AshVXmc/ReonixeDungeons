@@ -50,6 +50,7 @@ func reset_hitcount():
 	$ComboHitCount.text = str(hit_count)
 	$ComboHitCount.visible = false
 	$ComboHitCountLabel.visible = false
+
 func log_attack(attack_type : String):
 	# attack names change depending on characters, example: PlayerBA, GlacielaCAL, PlayerSlashFlurry
 	if attack_type_log.size() == MAX_ATTACKS:
@@ -139,42 +140,14 @@ func change_rank(type : String, after_getting_hit : bool = false):
 				$EleganceGauge.texture_progress = sss_tier
 				Global.elegance_rank = "SSS"
 		$RankIconAnimationPlayer.play("RankUp")
-	if type == "Decrease":
-		match rank:
-			B:
-				$EleganceGauge.max_value = 200
-				$EleganceGauge.texture_under = c_tier_background
-				$EleganceGauge.texture_progress = c_tier
-				rank = C
-				Global.elegance_rank = "C"
-
+	elif type == "Decrease":
+		# letting it reach 0 just drops it down to C.
+		$EleganceGauge.max_value = 200
+		$EleganceGauge.texture_under = c_tier_background
+		$EleganceGauge.texture_progress = c_tier
+		rank = C
+		Global.elegance_rank = "C"
 			
-			A:
-				$EleganceGauge.max_value = 300
-				$EleganceGauge.texture_under = b_tier_background
-				$EleganceGauge.texture_progress = b_tier
-				rank = B
-				Global.elegance_rank = "B"
-			S:
-				$EleganceGauge.max_value = 400
-				$EleganceGauge.texture_under = a_tier_background
-				$EleganceGauge.texture_progress = a_tier
-				rank = A
-				Global.elegance_rank = "A"
-				
-			SS:
-				$EleganceGauge.max_value = 450
-				$EleganceGauge.texture_under = s_tier_background
-				$EleganceGauge.texture_progress = s_tier
-				rank = S
-				Global.elegance_rank = "S"
-				
-			SSS:
-				$EleganceGauge.max_value = 500
-				$EleganceGauge.texture_under = ss_tier_background
-				$EleganceGauge.texture_progress = ss_tier
-				rank = SS
-				Global.elegance_rank = "SS"
 		if !after_getting_hit:
 			$EleganceGauge.value = $EleganceGauge.max_value
 			elegance = $EleganceGauge.max_value

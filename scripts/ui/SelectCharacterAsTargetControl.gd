@@ -42,7 +42,7 @@ func update_ui():
 	if $Character3/CircularHealthBar.value <= $Character3/CircularHealthBar.min_value:
 		$Character3.self_modulate = Color(0.5, 0.5, 0.5)
 	
-	print(str($Character1/CircularHealthBar.min_value) + "skibidi")
+	
 func open_ui(selected_item : item):
 	update_ui()
 	visible = true
