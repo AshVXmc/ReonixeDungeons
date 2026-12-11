@@ -47,21 +47,19 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-margin_left = -1146.0
-margin_top = -881.0
-margin_right = 2094.0
-margin_bottom = 1279.0
+margin_left = -1139.0
+margin_top = -869.0
+margin_right = 2101.0
+margin_bottom = 1291.0
 color = Color( 1, 1, 1, 0 )
 
 [node name="NinePatchRect" type="NinePatchRect" parent="."]
 anchor_left = 0.5
-anchor_top = 0.5
 anchor_right = 0.5
-anchor_bottom = 0.5
-margin_left = -350.0
-margin_top = -298.0
-margin_right = 350.0
-margin_bottom = 212.0
+margin_left = -412.0
+margin_top = 21.0
+margin_right = 413.0
+margin_bottom = 566.0
 texture = ExtResource( 3 )
 patch_margin_left = 64
 patch_margin_top = 64
@@ -74,9 +72,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 margin_left = -200.0
-margin_top = -286.0
+margin_top = -329.0
 margin_right = 200.0
-margin_bottom = -236.0
+margin_bottom = -279.0
 custom_fonts/normal_font = SubResource( 1 )
 bbcode_enabled = true
 bbcode_text = "[center]====== [color=#ffd703]Armor[/color] ======"
@@ -84,105 +82,161 @@ text = "====== Armor ======"
 scroll_active = false
 
 [node name="ScrollContainer" type="ScrollContainer" parent="."]
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-margin_left = -178.5
-margin_top = -229.0
-margin_right = 271.5
-margin_bottom = 171.0
-rect_min_size = Vector2( 450, 400 )
+anchor_left = 0.543
+anchor_top = 0.46
+anchor_right = 0.543
+anchor_bottom = 0.46
+margin_left = -224.44
+margin_top = -200.2
+margin_right = 225.56
+margin_bottom = 149.8
+rect_min_size = Vector2( 450, 350 )
 scroll_horizontal_enabled = false
 scroll_vertical_enabled = false
 
 [node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer"]
-margin_right = 450.0
-margin_bottom = 400.0
-rect_min_size = Vector2( 450, 400 )
 
 [node name="ArmorInventoryGridContainer" type="GridContainer" parent="ScrollContainer/VBoxContainer"]
-margin_right = 450.0
 
 [node name="InventoryItemSlotCanvasLayer1" parent="ScrollContainer/VBoxContainer/ArmorInventoryGridContainer" instance=ExtResource( 2 )]
-offset = Vector2( 362, 134 )
-transform = Transform2D( 1, 0, 0, 1, 362, 134 )
+offset = Vector2( 302, 60 )
+transform = Transform2D( 1, 0, 0, 1, 302, 60 )
 
 [node name="InventoryItemSlotCanvasLayer2" parent="ScrollContainer/VBoxContainer/ArmorInventoryGridContainer" instance=ExtResource( 2 )]
-offset = Vector2( 452, 134 )
-transform = Transform2D( 1, 0, 0, 1, 452, 134 )
+offset = Vector2( 392, 60 )
+transform = Transform2D( 1, 0, 0, 1, 392, 60 )
 
 [node name="InventoryItemSlotCanvasLayer3" parent="ScrollContainer/VBoxContainer/ArmorInventoryGridContainer" instance=ExtResource( 2 )]
-offset = Vector2( 542, 134 )
-transform = Transform2D( 1, 0, 0, 1, 542, 134 )
+offset = Vector2( 482, 60 )
+transform = Transform2D( 1, 0, 0, 1, 482, 60 )
 
 [node name="InventoryItemSlotCanvasLayer4" parent="ScrollContainer/VBoxContainer/ArmorInventoryGridContainer" instance=ExtResource( 2 )]
-offset = Vector2( 632, 134 )
-transform = Transform2D( 1, 0, 0, 1, 632, 134 )
+offset = Vector2( 572, 60 )
+transform = Transform2D( 1, 0, 0, 1, 572, 60 )
 
 [node name="InventoryItemSlotCanvasLayer5" parent="ScrollContainer/VBoxContainer/ArmorInventoryGridContainer" instance=ExtResource( 2 )]
-offset = Vector2( 722, 134 )
-transform = Transform2D( 1, 0, 0, 1, 722, 134 )
+offset = Vector2( 662, 60 )
+transform = Transform2D( 1, 0, 0, 1, 662, 60 )
 
 [node name="InventoryItemSlotCanvasLayer6" parent="ScrollContainer/VBoxContainer/ArmorInventoryGridContainer" instance=ExtResource( 2 )]
-offset = Vector2( 362, 224 )
-transform = Transform2D( 1, 0, 0, 1, 362, 224 )
+offset = Vector2( 752, 60 )
+transform = Transform2D( 1, 0, 0, 1, 752, 60 )
 
 [node name="InventoryItemSlotCanvasLayer7" parent="ScrollContainer/VBoxContainer/ArmorInventoryGridContainer" instance=ExtResource( 2 )]
-offset = Vector2( 452, 224 )
-transform = Transform2D( 1, 0, 0, 1, 452, 224 )
+offset = Vector2( 842, 60 )
+transform = Transform2D( 1, 0, 0, 1, 842, 60 )
 
 [node name="InventoryItemSlotCanvasLayer8" parent="ScrollContainer/VBoxContainer/ArmorInventoryGridContainer" instance=ExtResource( 2 )]
-offset = Vector2( 542, 224 )
-transform = Transform2D( 1, 0, 0, 1, 542, 224 )
+offset = Vector2( 302, 150 )
+transform = Transform2D( 1, 0, 0, 1, 302, 150 )
 
 [node name="InventoryItemSlotCanvasLayer9" parent="ScrollContainer/VBoxContainer/ArmorInventoryGridContainer" instance=ExtResource( 2 )]
-offset = Vector2( 632, 224 )
-transform = Transform2D( 1, 0, 0, 1, 632, 224 )
+offset = Vector2( 392, 150 )
+transform = Transform2D( 1, 0, 0, 1, 392, 150 )
 
 [node name="InventoryItemSlotCanvasLayer10" parent="ScrollContainer/VBoxContainer/ArmorInventoryGridContainer" instance=ExtResource( 2 )]
-offset = Vector2( 722, 224 )
-transform = Transform2D( 1, 0, 0, 1, 722, 224 )
+offset = Vector2( 482, 150 )
+transform = Transform2D( 1, 0, 0, 1, 482, 150 )
 
 [node name="InventoryItemSlotCanvasLayer11" parent="ScrollContainer/VBoxContainer/ArmorInventoryGridContainer" instance=ExtResource( 2 )]
-offset = Vector2( 362, 314 )
-transform = Transform2D( 1, 0, 0, 1, 362, 314 )
+offset = Vector2( 572, 150 )
+transform = Transform2D( 1, 0, 0, 1, 572, 150 )
 
 [node name="InventoryItemSlotCanvasLayer12" parent="ScrollContainer/VBoxContainer/ArmorInventoryGridContainer" instance=ExtResource( 2 )]
-offset = Vector2( 452, 314 )
-transform = Transform2D( 1, 0, 0, 1, 452, 314 )
+offset = Vector2( 662, 150 )
+transform = Transform2D( 1, 0, 0, 1, 662, 150 )
 
 [node name="InventoryItemSlotCanvasLayer13" parent="ScrollContainer/VBoxContainer/ArmorInventoryGridContainer" instance=ExtResource( 2 )]
-offset = Vector2( 542, 314 )
-transform = Transform2D( 1, 0, 0, 1, 542, 314 )
+offset = Vector2( 752, 150 )
+transform = Transform2D( 1, 0, 0, 1, 752, 150 )
 
 [node name="InventoryItemSlotCanvasLayer14" parent="ScrollContainer/VBoxContainer/ArmorInventoryGridContainer" instance=ExtResource( 2 )]
-offset = Vector2( 632, 314 )
-transform = Transform2D( 1, 0, 0, 1, 632, 314 )
+offset = Vector2( 842, 150 )
+transform = Transform2D( 1, 0, 0, 1, 842, 150 )
 
 [node name="InventoryItemSlotCanvasLayer15" parent="ScrollContainer/VBoxContainer/ArmorInventoryGridContainer" instance=ExtResource( 2 )]
-offset = Vector2( 722, 314 )
-transform = Transform2D( 1, 0, 0, 1, 722, 314 )
+offset = Vector2( 302, 240 )
+transform = Transform2D( 1, 0, 0, 1, 302, 240 )
 
 [node name="InventoryItemSlotCanvasLayer16" parent="ScrollContainer/VBoxContainer/ArmorInventoryGridContainer" instance=ExtResource( 2 )]
-offset = Vector2( 362, 404 )
-transform = Transform2D( 1, 0, 0, 1, 362, 404 )
+offset = Vector2( 392, 240 )
+transform = Transform2D( 1, 0, 0, 1, 392, 240 )
 
 [node name="InventoryItemSlotCanvasLayer17" parent="ScrollContainer/VBoxContainer/ArmorInventoryGridContainer" instance=ExtResource( 2 )]
-offset = Vector2( 452, 404 )
-transform = Transform2D( 1, 0, 0, 1, 452, 404 )
+offset = Vector2( 482, 240 )
+transform = Transform2D( 1, 0, 0, 1, 482, 240 )
 
 [node name="InventoryItemSlotCanvasLayer18" parent="ScrollContainer/VBoxContainer/ArmorInventoryGridContainer" instance=ExtResource( 2 )]
-offset = Vector2( 542, 404 )
-transform = Transform2D( 1, 0, 0, 1, 542, 404 )
+offset = Vector2( 572, 240 )
+transform = Transform2D( 1, 0, 0, 1, 572, 240 )
 
 [node name="InventoryItemSlotCanvasLayer19" parent="ScrollContainer/VBoxContainer/ArmorInventoryGridContainer" instance=ExtResource( 2 )]
-offset = Vector2( 632, 404 )
-transform = Transform2D( 1, 0, 0, 1, 632, 404 )
+offset = Vector2( 662, 240 )
+transform = Transform2D( 1, 0, 0, 1, 662, 240 )
 
 [node name="InventoryItemSlotCanvasLayer20" parent="ScrollContainer/VBoxContainer/ArmorInventoryGridContainer" instance=ExtResource( 2 )]
-offset = Vector2( 722, 404 )
-transform = Transform2D( 1, 0, 0, 1, 722, 404 )
+offset = Vector2( 752, 240 )
+transform = Transform2D( 1, 0, 0, 1, 752, 240 )
+
+[node name="InventoryItemSlotCanvasLayer21" parent="ScrollContainer/VBoxContainer/ArmorInventoryGridContainer" instance=ExtResource( 2 )]
+offset = Vector2( 842, 240 )
+transform = Transform2D( 1, 0, 0, 1, 842, 240 )
+
+[node name="InventoryItemSlotCanvasLayer22" parent="ScrollContainer/VBoxContainer/ArmorInventoryGridContainer" instance=ExtResource( 2 )]
+offset = Vector2( 302, 330 )
+transform = Transform2D( 1, 0, 0, 1, 302, 330 )
+
+[node name="InventoryItemSlotCanvasLayer23" parent="ScrollContainer/VBoxContainer/ArmorInventoryGridContainer" instance=ExtResource( 2 )]
+offset = Vector2( 392, 330 )
+transform = Transform2D( 1, 0, 0, 1, 392, 330 )
+
+[node name="InventoryItemSlotCanvasLayer24" parent="ScrollContainer/VBoxContainer/ArmorInventoryGridContainer" instance=ExtResource( 2 )]
+offset = Vector2( 482, 330 )
+transform = Transform2D( 1, 0, 0, 1, 482, 330 )
+
+[node name="InventoryItemSlotCanvasLayer25" parent="ScrollContainer/VBoxContainer/ArmorInventoryGridContainer" instance=ExtResource( 2 )]
+offset = Vector2( 572, 330 )
+transform = Transform2D( 1, 0, 0, 1, 572, 330 )
+
+[node name="InventoryItemSlotCanvasLayer26" parent="ScrollContainer/VBoxContainer/ArmorInventoryGridContainer" instance=ExtResource( 2 )]
+offset = Vector2( 662, 330 )
+transform = Transform2D( 1, 0, 0, 1, 662, 330 )
+
+[node name="InventoryItemSlotCanvasLayer27" parent="ScrollContainer/VBoxContainer/ArmorInventoryGridContainer" instance=ExtResource( 2 )]
+offset = Vector2( 752, 330 )
+transform = Transform2D( 1, 0, 0, 1, 752, 330 )
+
+[node name="InventoryItemSlotCanvasLayer28" parent="ScrollContainer/VBoxContainer/ArmorInventoryGridContainer" instance=ExtResource( 2 )]
+offset = Vector2( 842, 330 )
+transform = Transform2D( 1, 0, 0, 1, 842, 330 )
+
+[node name="InventoryItemSlotCanvasLayer29" parent="ScrollContainer/VBoxContainer/ArmorInventoryGridContainer" instance=ExtResource( 2 )]
+offset = Vector2( 302, 420 )
+transform = Transform2D( 1, 0, 0, 1, 302, 420 )
+
+[node name="InventoryItemSlotCanvasLayer30" parent="ScrollContainer/VBoxContainer/ArmorInventoryGridContainer" instance=ExtResource( 2 )]
+offset = Vector2( 392, 420 )
+transform = Transform2D( 1, 0, 0, 1, 392, 420 )
+
+[node name="InventoryItemSlotCanvasLayer31" parent="ScrollContainer/VBoxContainer/ArmorInventoryGridContainer" instance=ExtResource( 2 )]
+offset = Vector2( 482, 420 )
+transform = Transform2D( 1, 0, 0, 1, 482, 420 )
+
+[node name="InventoryItemSlotCanvasLayer32" parent="ScrollContainer/VBoxContainer/ArmorInventoryGridContainer" instance=ExtResource( 2 )]
+offset = Vector2( 572, 420 )
+transform = Transform2D( 1, 0, 0, 1, 572, 420 )
+
+[node name="InventoryItemSlotCanvasLayer33" parent="ScrollContainer/VBoxContainer/ArmorInventoryGridContainer" instance=ExtResource( 2 )]
+offset = Vector2( 662, 420 )
+transform = Transform2D( 1, 0, 0, 1, 662, 420 )
+
+[node name="InventoryItemSlotCanvasLayer34" parent="ScrollContainer/VBoxContainer/ArmorInventoryGridContainer" instance=ExtResource( 2 )]
+offset = Vector2( 752, 420 )
+transform = Transform2D( 1, 0, 0, 1, 752, 420 )
+
+[node name="InventoryItemSlotCanvasLayer35" parent="ScrollContainer/VBoxContainer/ArmorInventoryGridContainer" instance=ExtResource( 2 )]
+offset = Vector2( 842, 420 )
+transform = Transform2D( 1, 0, 0, 1, 842, 420 )
 
 [node name="DescriptionNinePatchRect" type="NinePatchRect" parent="."]
 anchor_left = 0.5
@@ -190,9 +244,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 margin_left = -350.0
-margin_top = 216.0
+margin_top = 217.0
 margin_right = 350.0
-margin_bottom = 344.0
+margin_bottom = 345.0
 texture = ExtResource( 3 )
 patch_margin_left = 64
 patch_margin_top = 64
@@ -226,13 +280,13 @@ bbcode_enabled = true
 
 [node name="Footer" type="RichTextLabel" parent="."]
 anchor_left = 0.5
-anchor_top = 0.735
+anchor_top = 0.744
 anchor_right = 0.5
-anchor_bottom = 0.735
-margin_left = -303.0
-margin_top = -32.2
-margin_right = 303.0
-margin_bottom = 31.8
+anchor_bottom = 0.744
+margin_left = -393.0
+margin_top = -16.68
+margin_right = 393.0
+margin_bottom = 47.32
 custom_fonts/normal_font = SubResource( 3 )
 bbcode_enabled = true
 bbcode_text = "[center][color=#ffd703]LEFT[/color] & [color=#ffd703]RIGHT[/color] to move, [color=#ffd703]ATTACK[/color] to equip/unequip. [color=#ffd703]DASH[/color] to delete."
@@ -244,10 +298,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-margin_left = -350.0
-margin_top = -298.0
-margin_right = -310.0
-margin_bottom = -258.0
+margin_left = -412.0
+margin_top = -339.0
+margin_right = -372.0
+margin_bottom = -299.0
 rect_scale = Vector2( 1.5, 1.5 )
 texture_normal = ExtResource( 7 )
 expand = true

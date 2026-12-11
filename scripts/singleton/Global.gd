@@ -699,6 +699,14 @@ var equipped_character_armor_data : Dictionary = equipped_character_armor.duplic
 # Unsaved conditions
 var godmode : bool = false
 
+func _ready():
+	get_viewport().connect("gui_focus_changed", self, "_on_focus_changed")
+
+func _on_focus_changed(control):
+	# Immediately drop focus if a Button grabs it (leave LineEdit/TextEdit alone so you can still type)
+	if control is BaseButton:
+		control.release_focus()
+
 func assign_health_points():
 	for e in Global.equipped_characters:
 		if e != "":

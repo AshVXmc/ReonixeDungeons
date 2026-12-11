@@ -7,6 +7,7 @@ var character_that_has_this_armor_equipped = null
 
 func _ready():
 	hide_self()
+	$ItemCountLabel.text = get_parent().name.trim_prefix("InventoryItemSlotCanvasLayer")
 
 func show_self():
 	get_parent().layer = 5 + 1

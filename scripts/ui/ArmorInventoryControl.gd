@@ -1,7 +1,7 @@
 extends Control
 onready var currently_selected_slot_index : int = 1
 const MAX_INVENTORY_SLOTS_ROWS : int = 5
-const MAX_INVENTORY_SLOTS_COLUMNS : int = 4
+const MAX_INVENTORY_SLOTS_COLUMNS : int = 7
 const item = preload("res://scripts/resources/Item.gd")
 const SLOT_INDEX_POSITION_IN_STRING : int = 4
 const PLAYER_SPRITE = preload("res://assets/characters/player/player_idle.png")
@@ -14,7 +14,62 @@ func _ready():
 	visible = false
 	hide_inventory_item_slots()
 	$ScrollContainer/VBoxContainer/ArmorInventoryGridContainer.get_node("InventoryItemSlotCanvasLayer" + str(currently_selected_slot_index) + "/Control/SelectorTextureRect").visible = true
+#	get_viewport().connect("gui_focus_changed", self, "_on_focus_changed")
 
+#func _on_focus_changed(control):
+#	if control != null:
+#		print("Focus stolen by: ", control.name, " (", control.get_path(), ")")
+
+func _unhandled_input(event):
+	if visible:
+		# Handle directional key inputs
+		if event.is_action_pressed("right", false):
+			print("ARMOR MOVING RIGHT")
+			$ScrollContainer/VBoxContainer/ArmorInventoryGridContainer.get_node("InventoryItemSlotCanvasLayer" + str(currently_selected_slot_index) + "/Control/SelectorTextureRect").visible = false
+			currently_selected_slot_index = clamp(currently_selected_slot_index + 1, 1, MAX_INVENTORY_SLOTS_COLUMNS * MAX_INVENTORY_SLOTS_ROWS)
+			$ScrollContainer/VBoxContainer/ArmorInventoryGridContainer.get_node("InventoryItemSlotCanvasLayer" + str(currently_selected_slot_index) + "/Control/SelectorTextureRect").visible = true
+			update_item_description_text($ScrollContainer/VBoxContainer/ArmorInventoryGridContainer.get_node("InventoryItemSlotCanvasLayer" + str(currently_selected_slot_index) + "/Control").get_contained_item())
+		elif event.is_action_pressed("left", false):
+			print("ARMOR MOVING LEFT")
+			$ScrollContainer/VBoxContainer/ArmorInventoryGridContainer.get_node("InventoryItemSlotCanvasLayer" + str(currently_selected_slot_index) + "/Control/SelectorTextureRect").visible = false
+			currently_selected_slot_index = clamp(currently_selected_slot_index - 1, 1, MAX_INVENTORY_SLOTS_COLUMNS * MAX_INVENTORY_SLOTS_ROWS)
+			$ScrollContainer/VBoxContainer/ArmorInventoryGridContainer.get_node("InventoryItemSlotCanvasLayer" + str(currently_selected_slot_index) + "/Control/SelectorTextureRect").visible = true
+			update_item_description_text($ScrollContainer/VBoxContainer/ArmorInventoryGridContainer.get_node("InventoryItemSlotCanvasLayer" + str(currently_selected_slot_index) + "/Control").get_contained_item())
+		elif event.is_action_pressed("ui_down", false):
+			print("ARMOR MOVING DOWN")
+			$ScrollContainer/VBoxContainer/ArmorInventoryGridContainer.get_node("InventoryItemSlotCanvasLayer" + str(currently_selected_slot_index) + "/Control/SelectorTextureRect").visible = false
+			currently_selected_slot_index = clamp(currently_selected_slot_index + MAX_INVENTORY_SLOTS_COLUMNS, 1, MAX_INVENTORY_SLOTS_COLUMNS * MAX_INVENTORY_SLOTS_ROWS)
+			$ScrollContainer/VBoxContainer/ArmorInventoryGridContainer.get_node("InventoryItemSlotCanvasLayer" + str(currently_selected_slot_index) + "/Control/SelectorTextureRect").visible = true
+			update_item_description_text($ScrollContainer/VBoxContainer/ArmorInventoryGridContainer.get_node("InventoryItemSlotCanvasLayer" + str(currently_selected_slot_index) + "/Control").get_contained_item())
+		elif event.is_action_pressed("ui_up", false):
+			print("ARMOR MOVING UP")
+			$ScrollContainer/VBoxContainer/ArmorInventoryGridContainer.get_node("InventoryItemSlotCanvasLayer" + str(currently_selected_slot_index) + "/Control/SelectorTextureRect").visible = false
+			currently_selected_slot_index = clamp(currently_selected_slot_index - MAX_INVENTORY_SLOTS_COLUMNS, 1, MAX_INVENTORY_SLOTS_COLUMNS * MAX_INVENTORY_SLOTS_ROWS)
+			$ScrollContainer/VBoxContainer/ArmorInventoryGridContainer.get_node("InventoryItemSlotCanvasLayer" + str(currently_selected_slot_index) + "/Control/SelectorTextureRect").visible = true
+			update_item_description_text($ScrollContainer/VBoxContainer/ArmorInventoryGridContainer.get_node("InventoryItemSlotCanvasLayer" + str(currently_selected_slot_index) + "/Control").get_contained_item())
+		elif Input.is_action_just_pressed("ui_attack", false):
+			var inventory_slot : Control = $ScrollContainer/VBoxContainer/ArmorInventoryGridContainer.get_node("InventoryItemSlotCanvasLayer" + str(currently_selected_slot_index) + "/Control")
+			var item = inventory_slot.get_contained_item()
+			if item != null:
+				if inventory_slot.character_that_has_this_armor_equipped == null:
+					$SelectCharacterAsTargetControl.open_ui(item)
+					hide_inventory_item_slots()
+				
+				else:
+					unequip_armor(currently_selected_slot_index)
+					print("unequip armor")
+		elif Input.is_action_just_pressed("ui_dash", false) and !$SelectCharacterAsTargetControl.visible:
+			if !$ConfirmDecisionControl.visible:
+				hide_inventory_item_slots()
+				var item : Item = $ScrollContainer/VBoxContainer/ArmorInventoryGridContainer.get_node("InventoryItemSlotCanvasLayer" + str(currently_selected_slot_index) + "/Control").get_contained_item()
+				update_confirm_decision_control_header_text(item.get_name())
+				$ConfirmDecisionControl.visible = true
+			else:
+				if Input.is_action_just_pressed("ui_cancel"):
+					show_inventory_item_slots()
+					$ConfirmDecisionControl.visible = false
+				
+#				unequip_armor(currently_selected_slot_index)
 
 func _process(delta):
 	if Input.is_action_just_pressed("filler_button"):
@@ -27,49 +82,6 @@ func _process(delta):
 		if !$SelectCharacterAsTargetControl.visible:
 			if Input.is_action_just_pressed("ui_toggle_inventory") or Input.is_action_just_pressed("ui_cancel"):
 				close_ui()
-		
-	if visible:
-		# Handle directional key inputs
-		if Input.is_action_just_pressed("right") and currently_selected_slot_index < MAX_INVENTORY_SLOTS_ROWS:
-			$ScrollContainer/VBoxContainer/ArmorInventoryGridContainer.get_node("InventoryItemSlotCanvasLayer" + str(currently_selected_slot_index) + "/Control/SelectorTextureRect").visible = false
-			currently_selected_slot_index += 1
-			$ScrollContainer/VBoxContainer/ArmorInventoryGridContainer.get_node("InventoryItemSlotCanvasLayer" + str(currently_selected_slot_index) + "/Control/SelectorTextureRect").visible = true
-			update_item_description_text($ScrollContainer/VBoxContainer/ArmorInventoryGridContainer.get_node("InventoryItemSlotCanvasLayer" + str(currently_selected_slot_index) + "/Control").get_contained_item())
-		elif Input.is_action_just_pressed("left") and currently_selected_slot_index > 1:
-			$ScrollContainer/VBoxContainer/ArmorInventoryGridContainer.get_node("InventoryItemSlotCanvasLayer" + str(currently_selected_slot_index) + "/Control/SelectorTextureRect").visible = false
-			currently_selected_slot_index -= 1
-			$ScrollContainer/VBoxContainer/ArmorInventoryGridContainer.get_node("InventoryItemSlotCanvasLayer" + str(currently_selected_slot_index) + "/Control/SelectorTextureRect").visible = true
-			update_item_description_text($ScrollContainer/VBoxContainer/ArmorInventoryGridContainer.get_node("InventoryItemSlotCanvasLayer" + str(currently_selected_slot_index) + "/Control").get_contained_item())
-		elif Input.is_action_just_pressed("ui_down") and currently_selected_slot_index < (MAX_INVENTORY_SLOTS_COLUMNS * (MAX_INVENTORY_SLOTS_ROWS - 1)):
-			$ScrollContainer/VBoxContainer/ArmorInventoryGridContainer.get_node("InventoryItemSlotCanvasLayer" + str(currently_selected_slot_index) + "/Control/SelectorTextureRect").visible = false
-			currently_selected_slot_index += MAX_INVENTORY_SLOTS_ROWS
-			$ScrollContainer/VBoxContainer/ArmorInventoryGridContainer.get_node("InventoryItemSlotCanvasLayer" + str(currently_selected_slot_index) + "/Control/SelectorTextureRect").visible = true
-			update_item_description_text($ScrollContainer/VBoxContainer/ArmorInventoryGridContainer.get_node("InventoryItemSlotCanvasLayer" + str(currently_selected_slot_index) + "/Control").get_contained_item())
-		elif Input.is_action_just_pressed("ui_up") and currently_selected_slot_index > MAX_INVENTORY_SLOTS_COLUMNS:
-			pass
-		elif Input.is_action_just_pressed("ui_attack"):
-			var inventory_slot : Control = $ScrollContainer/VBoxContainer/ArmorInventoryGridContainer.get_node("InventoryItemSlotCanvasLayer" + str(currently_selected_slot_index) + "/Control")
-			var item = inventory_slot.get_contained_item()
-			if item != null:
-				if inventory_slot.character_that_has_this_armor_equipped == null:
-					$SelectCharacterAsTargetControl.open_ui(item)
-					hide_inventory_item_slots()
-				
-				else:
-					unequip_armor(currently_selected_slot_index)
-					print("unequip armor")
-		elif Input.is_action_just_pressed("ui_dash") and !$SelectCharacterAsTargetControl.visible:
-			if !$ConfirmDecisionControl.visible:
-				hide_inventory_item_slots()
-				var item : Item = $ScrollContainer/VBoxContainer/ArmorInventoryGridContainer.get_node("InventoryItemSlotCanvasLayer" + str(currently_selected_slot_index) + "/Control").get_contained_item()
-				update_confirm_decision_control_header_text(item.get_name())
-				$ConfirmDecisionControl.visible = true
-			else:
-				if Input.is_action_just_pressed("ui_cancel"):
-					show_inventory_item_slots()
-					$ConfirmDecisionControl.visible = false
-				
-#				unequip_armor(currently_selected_slot_index)
 	if $ConfirmDecisionControl.visible:
 		# accept to delete item
 		if Input.is_action_just_pressed("ui_attack"):
